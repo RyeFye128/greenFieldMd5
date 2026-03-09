@@ -15,12 +15,35 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Running the tests
-
-Explain how to run the automated tests for this system.
+## Project Structure
 
 ```
+src/        - Source code (file ops + SHA-256 verification + ADLS Gen2 backend)
+helpers/    - Shared utilities. Anything that violates DRY goes here.
+tests/      - Test suites, categorized by level (see below)
+```
+
+## Running the tests
+
+Tests live in `tests/` and are categorized into four levels:
+
+| Level | Path        | Scope                                                  |
+|-------|-------------|--------------------------------------------------------|
+| L0    | `tests/L0/` | Unit tests — isolated, fast, mocked dependencies       |
+| L1    | `tests/L1/` | Component tests — single module w/ real internal deps  |
+| L2    | `tests/L2/` | Integration tests — multiple modules / mocked backends |
+| L3    | `tests/L3/` | End-to-end tests — live Azure backend (when funded)    |
+
+Current operation tests (Create/Delete/Read) are in `tests/L0/test_operations.py`.
+
+Run all tests:
+```
 pytest
+```
+
+Run a single level:
+```
+pytest tests/L0
 ```
 
 ## Contributing
